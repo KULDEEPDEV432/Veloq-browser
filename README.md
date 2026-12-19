@@ -224,6 +224,254 @@ Rich dark obsidian tones tuned for late-night coding, reading, and zero eye stra
 ## 📥 Download & Installation
 
 > **Important:** Official Veloq Browser installers are hosted on the GitHub **Releases** page rather than inside the repository tree.
+> > **Important:** Official Veloq Browser installers are hosted on the GitHub **Releases** page rather than inside the repository tree. Prefer building it yourself? You can also compile **Veloq Browser** directly from the source code using the step-by-step **Build from Source** guide below.
+
+
+
+---
+
+## 🛠️ Build from Source (Complete Step-by-Step Guide)
+
+This guide walks you through compiling **Veloq Browser** (Chromium C++ core + Crystal Glass UI + Native Rust Shield + Windows Installer) manually from source on a 64-bit Windows machine.
+
+> **Source Overlay Status:** Full Veloq source overlay (`chrome/browser/veloq`, `chrome/renderer/veloq`, `rust_shield` crate, custom `.grd`/`.grdp` strings, and Chromium `.patch` files) is being prepared for public release alongside multi-OS support (Android, macOS, and Linux). Once published in this repository, the exact workflow below reproduces the official `v1.0.0` Windows build.
+
+---
+
+### 1. System & Hardware Requirements
+
+Compiling Chromium from source is resource-intensive. Ensure your machine meets these specifications before starting:
+
+| Resource | Minimum | Recommended |
+| :--- | :--- | :--- |
+| **Operating System** | Windows 10 (64-bit) | Windows 11 (64-bit) |
+| **CPU** | 8-core x64 processor | 12+ cores (faster Ninja builds) |
+| **RAM** | 16 GB | 32 GB+ (prevents linker out-of-memory crashes) |
+| **Storage** | 120 GB free NTFS space | 150 GB+ free on an NVMe SSD |
+| **Internet** | Stable broadband | Fast connection (~30–40 GB initial Chromium sync) |
+
+---
+
+### 2. Required Build Tools & Prerequisites
+
+Install all five toolchains below before downloading any source code:
+
+1. **Git for Windows**
+   - Install the latest 64-bit version from `git-scm.com`.
+   - Ensure Git is added to your system `PATH`.
+2. **Visual Studio 2022 (Community, Professional, or Enterprise)**
+   - Open **Visual Studio Installer** → select the **Desktop development with C++** workload.
+   - Under **Individual Components**, verify these are checked:
+     - **MSVC v143 - VS 2022 C++ x64/x86 build tools (Latest)**
+     - **Windows 11 SDK (10.0.22621 or newer)**
+   - **Critical Step (Debugging Tools):** Open Windows *Settings → Apps → Installed apps*, find **Windows Software Development Kit**, click **Modify → Change**, and check **Debugging Tools for Windows** (Chromium's build scripts require this).
+3. **Google `depot_tools`**
+   - Download the `depot_tools` bundle and extract it to `C:\depot_tools` (do not use paths with spaces).
+   - Add `C:\depot_tools` to the **top** of your Windows System `PATH` environment variable (above any existing Python or Git entries).
+4. **Rust & Cargo (`rustup`)**
+   - Install from `rustup.rs` with the default `x86_64-pc-windows-msvc` toolchain.
+   - Required to compile Veloq's native ad-blocking library (`rust_shield.dll`).
+5. **Inno Setup 6** *(Optional — for installer packaging)*
+   - Install from `jrsoftware.org` if you want to package the compiled build into `Veloq_Browser_Setup.exe`.
+
+---
+
+### 3. Recommended Workspace Layout
+
+Keep paths short and free of spaces on an NTFS drive to avoid Windows MAX_PATH errors:
+
+```text
+C:\
+├── depot_tools\              # Google Chromium build utilities (gn, autoninja, fetch)
+├── chromium\
+│   └── src\                  # Chromium source tree + Veloq overlay applied
+│       └── out\
+│           └── VeloqRelease\ # Compiled binaries (veloq.exe, rust_shield.dll, locales)
+├── veloq-src\                # Cloned Veloq repository (overlay, patches, rust_shield)
+└── Veloq_Release_Build\      # Staging folder & Inno Setup script (Veloq_Setup.iss)
+    └── Output\               # Final Veloq_Browser_Setup.exe installer
+```
+
+---
+
+### 4. Step-by-Step Build Instructions (Windows x64)
+
+#### Step 1 — Configure Environment & Git Settings
+Open **PowerShell** and configure Chromium's local toolchain flag along with Git settings required for large repositories:
+
+```powershell
+# Tell Chromium to use your locally installed Visual Studio 2022
+$env:DEPOT_TOOLS_WIN_TOOLCHAIN = "0"
+$env:Path = "C:\depot_tools;$env:Path"
+
+# Prevent line-ending and long-path issues during Chromium fetch/patching
+git config --global core.autocrlf false
+git config --global core.filemode false
+git config --global core.longpaths true
+git config --global branch.autosetuprebase always
+```
+
+> **Tip:** To avoid setting `DEPOT_TOOLS_WIN_TOOLCHAIN=0` every time you open PowerShell, add it permanently under Windows *System Properties → Environment Variables*.
+
+---
+
+#### Step 2 — Fetch Chromium Base Source
+Initialize `depot_tools` and pull the Chromium source tree into `C:\chromium\src`:
+
+```powershell
+# Bootstrap depot_tools (run once)
+gclient
+
+# Create workspace and fetch Chromium
+New-Item -ItemType Directory -Path C:\chromium -Force | Out-Null
+Set-Location C:\chromium
+
+# Use --no-history if you want a smaller, faster download
+fetch --nohooks chromium
+
+Set-Location C:\chromium\src
+gclient runhooks
+```
+
+---
+
+#### Step 3 — Clone Veloq Repository & Apply Overlay / Patches
+Clone this repository outside `C:\chromium\src`, then apply Veloq's native C++ modules, Crystal Glass DWM Acrylic layer, WebUI assets, custom branding `.grd`/`.grdp` strings, and Chromium patches:
+
+```powershell
+git clone https://github.com/KULDEEPDEV432/Veloq-browser.git C:\veloq-src
+
+# Apply Veloq source overlay (chrome/browser/veloq, chrome/renderer/veloq, theme icons, WebUI)
+# Copy overlay directories into C:\chromium\src and apply patches:
+Set-Location C:\chromium\src
+# git apply C:\veloq-src\patches\*.patch
+```
+
+---
+
+#### Step 4 — Compile Native Rust Shield (`rust_shield.dll`)
+Build Veloq's standalone Rust filtering library in release mode and copy both the compiled DLL and filter assets into the Veloq output directory:
+
+```powershell
+Set-Location C:\veloq-src\rust_shield
+cargo build --release
+
+# Prepare release output directory and copy Shield runtime assets
+New-Item -ItemType Directory -Path C:\chromium\src\out\VeloqRelease -Force | Out-Null
+Copy-Item target\release\rust_shield.dll C:\chromium\src\out\VeloqRelease\ -Force
+Copy-Item filters\veloq_filters.txt, filters\veloq_resources.json C:\chromium\src\out\VeloqRelease\ -Force
+```
+
+---
+
+#### Step 5 — Configure GN Release Build Arguments
+Generate the build configuration in `out\VeloqRelease` with optimized, standalone release flags:
+
+```powershell
+Set-Location C:\chromium\src
+
+$gnArgs = @'
+is_debug = false
+is_component_build = false
+is_official_build = false
+symbol_level = 0
+blink_symbol_level = 0
+enable_nacl = false
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"
+use_official_google_api_keys = false
+google_api_key = ""
+google_default_client_id = ""
+google_default_client_secret = ""
+'@
+
+New-Item -ItemType Directory -Path out\VeloqRelease -Force | Out-Null
+$gnArgs | Set-Content -Path out\VeloqRelease\args.gn -Encoding ASCII
+
+gn gen out\VeloqRelease
+```
+
+**What these flags do:**
+- `is_debug = false` & `is_component_build = false` — Produces a fast, self-contained release build instead of hundreds of debug DLLs.
+- `symbol_level = 0` & `blink_symbol_level = 0` — Dramatically reduces RAM usage, disk footprint, and link times on consumer PCs.
+- `proprietary_codecs = true` & `ffmpeg_branding = "Chrome"` — Enables native H.264/AAC/MP4 playback for YouTube, streaming, and Live Motion video wallpapers.
+- `use_official_google_api_keys = false` — Removes Google API key build warnings and keeps the binary cleanly de-branded.
+
+---
+
+#### Step 6 — Compile Veloq Browser
+Run `autoninja` to compile the browser core, Veloq UI modules, and packed `locales\en-US.pak` resources:
+
+```powershell
+Set-Location C:\chromium\src
+autoninja -C out\VeloqRelease chrome
+```
+
+> **Build Time:** Expect **1 to 3 hours** for a clean first build depending on CPU cores and SSD speed. Subsequent incremental rebuilds (after editing UI, CSS, strings, or C++ files) typically finish in **30 seconds to 3 minutes**.
+
+---
+
+#### Step 7 — Verify & Launch Locally
+Once compilation completes, create the `veloq.exe` entry point, verify that all critical Shield & locale assets exist, and launch Veloq Browser:
+
+```powershell
+$out = "C:\chromium\src\out\VeloqRelease"
+Copy-Item "$out\chrome.exe" "$out\veloq.exe" -Force
+
+# Quick sanity check for required runtime files
+@("veloq.exe", "chrome.dll", "rust_shield.dll", "veloq_filters.txt", "veloq_resources.json", "locales\en-US.pak") |
+  ForEach-Object {
+    if (Test-Path "$out\$_") { Write-Host "[OK] $_" -ForegroundColor Green }
+    else { Write-Host "[MISSING] $_" -ForegroundColor Red }
+  }
+
+# Launch freshly compiled Veloq Browser
+Start-Process "$out\veloq.exe"
+```
+
+---
+
+#### Step 8 — Package Standalone Windows Installer (`Veloq_Browser_Setup.exe`)
+To distribute your build as a single compressed installer with Start Menu shortcuts, Desktop icon, and Windows Default Browser registry integration:
+
+1. Stage all runtime binaries (`veloq.exe`, `.dll`, `.pak`, `.bin`, `.dat`, `locales\`, `rust_shield.dll`, `veloq_filters.txt`, `veloq_resources.json`, and `veloq.ico`) into `C:\Veloq_Release_Build\stage`.
+2. Compile the Inno Setup script (`Veloq_Setup.iss`):
+
+```powershell
+& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" C:\Veloq_Release_Build\Veloq_Setup.iss
+
+# Generate SHA-256 verification hash for release publishing
+$setup = "C:\Veloq_Release_Build\Output\Veloq_Browser_Setup.exe"
+Get-FileHash $setup -Algorithm SHA256
+```
+
+---
+
+### 5. Troubleshooting Common Build Issues
+
+<details>
+  <summary><strong>Click to view fixes for common Windows Chromium build errors</strong></summary>
+
+  <br />
+
+  | Error / Issue | Cause | Fix |
+  | :--- | :--- | :--- |
+  | `Exception: No toolchain found` | `depot_tools` trying to use internal Google toolchain | Run `$env:DEPOT_TOOLS_WIN_TOOLCHAIN = "0"` before `gn gen` and `autoninja`. |
+  | `cdb.exe / Debugging Tools not found` | Windows 11 SDK installed without Debugging Tools | Modify Windows 11 SDK in *Apps & Features* and enable **Debugging Tools for Windows**. |
+  | Linker crashes / system freezes (`lld-link` OOM) | Too many parallel link jobs on 16 GB RAM | Limit concurrent jobs: `autoninja -C out\VeloqRelease -j 4 chrome` and keep `symbol_level = 0`. |
+  | `Filename too long` during `git` or `fetch` | Windows 260-char path limit | Run `git config --global core.longpaths true` and enable Long Paths in Windows Registry. |
+  | Shield shows `0 blocked` on launch | `rust_shield.dll` or filter files missing next to `veloq.exe` | Ensure `rust_shield.dll`, `veloq_filters.txt`, and `veloq_resources.json` are copied directly inside `out\VeloqRelease\`. |
+  | Antivirus slows down or locks build files | Windows Defender scanning thousands of `.obj` files | Add `C:\chromium` and `C:\depot_tools` to Windows Security **Exclusions**. |
+
+</details>
+
+---
+
+### 6. Upcoming Multi-OS Build Pipelines
+
+- **Android (`.apk`):** Cross-compiled via WSL2 / Linux (`target_os = "android"`, `target_cpu = "arm64"`) with `rust_shield` compiled to `aarch64-linux-android` (`librust_shield.so`).
+- **macOS (`.dmg`):** Built on macOS with Xcode toolchain, native `NSVisualEffectView` vibrancy replacing Windows DWM Acrylic, and `librust_shield.dylib`.
+- **Linux (`.deb` / `.AppImage`):** Built on Ubuntu/Linux x64 with `librust_shield.so` and compositor transparency fallback.
 
 ### Platform Availability
 
@@ -235,6 +483,8 @@ Rich dark obsidian tones tuned for late-night coding, reading, and zero eye stra
 | **Linux** | x64 (`.deb` / `.AppImage`) | 🚧 **Coming Soon** | *Planned* |
 
 ---
+
+
 
 ### How to Install on Windows (Step-by-Step)
 
@@ -256,3 +506,4 @@ Rich dark obsidian tones tuned for late-night coding, reading, and zero eye stra
 Verify your downloaded installer in PowerShell before running:
 ```powershell
 Get-FileHash "$env:USERPROFILE\Downloads\Veloq_Browser_Setup.exe" -Algorithm SHA256
+
