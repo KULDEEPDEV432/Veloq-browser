@@ -1,173 +1,210 @@
 <div align="center">
 
-<img src="assets/veloq-logo.png" alt="Veloq Browser Logo" width="110" height="110" />
+<img src="assets/veloq-logo.png" alt="Veloq Browser Logo" width="88" height="88" />
 
-# Veloq Browser
+<h1>Veloq Browser</h1>
 
-### Clarity meets speed. A native Crystal Glass browser built for focus, privacy, and zero bloat.
-
-[![Windows Release](https://img.shields.io/badge/Windows%2010%2F11%20(x64)-v1.0.0-0078D4?style=for-the-badge&logo=windows)](https://github.com/KULDEEPDEV432/Veloq-browser/releases)
-[![Android](https://img.shields.io/badge/Android-Coming%20Soon-3DDC84?style=for-the-badge&logo=android&logoColor=black)](#-platform-availability--roadmap)
-[![macOS](https://img.shields.io/badge/macOS-Coming%20Soon-000000?style=for-the-badge&logo=apple&logoColor=white)](#-platform-availability--roadmap)
-[![Linux](https://img.shields.io/badge/Linux-Coming%20Soon-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#-platform-availability--roadmap)
+<p><strong>Clarity meets speed.</strong> A native Crystal Glass browser for Windows with real Acrylic transparency, a built-in Rust ad-blocking engine, and zero bloat.</p>
 
 <p>
-  <a href="https://github.com/KULDEEPDEV432/Veloq-browser/releases"><strong>Go to Releases Page to Download</strong></a>
-  &nbsp;&bull;&nbsp;
-  <a href="#-interface--themes">Explore Interface</a>
-  &nbsp;&bull;&nbsp;
-  <a href="#-built-in-features">Features</a>
-  &nbsp;&bull;&nbsp;
-  <a href="#-build-from-source-manual-setup">Build from Source</a>
-  &nbsp;&bull;&nbsp;
-  <a href="#-developer">Developer</a>
+  <a href="https://github.com/KULDEEPDEV432/Veloq-browser/releases">
+    <img src="https://img.shields.io/badge/Windows%2010%2F11%20x64-v1.0.0-111827?style=for-the-badge&logo=windows&logoColor=38BDF8" alt="Windows v1.0.0" />
+  </a>
+  <img src="https://img.shields.io/badge/Core-Chromium%20%2B%20Rust-111827?style=for-the-badge&logo=rust&logoColor=F97316" alt="Chromium and Rust" />
+  <img src="https://img.shields.io/badge/UI-Crystal%20Glass-111827?style=for-the-badge&logoColor=A78BFA" alt="Crystal Glass UI" />
 </p>
 
-<br />
+<p>
+  <a href="https://github.com/KULDEEPDEV432/Veloq-browser/releases"><strong>Download from Releases Page</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#features">Features</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#signature-themes">Themes</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#build-from-source">Build from Source</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#developer">Developer</a>
+</p>
 
-<img src="assets/hero-showcase.png" alt="Veloq Browser Crystal Glass Hero Showcase" width="96%" />
+<sub>Available now for <strong>Windows (x64)</strong> &nbsp;&bull;&nbsp; Android, macOS &amp; Linux coming soon</sub>
+
+<br /><br />
+
+<img src="assets/hero-showcase.png" alt="Veloq Browser Crystal Glass Showcase" width="92%" />
 
 </div>
 
 ---
 
-## ✨ Designed for Focus — Not Noise
+## Features
 
-Most modern browsers ship with crypto wallets, sponsored tiles, shopping popups, or force you to stack half a dozen extensions just to block ads and stay productive. **Veloq Browser** brings real Windows 11 glass transparency, a native Rust ad-blocking engine, split-window multitasking, and everyday productivity tools straight into the browser core—clean, fast, and distraction-free.
+Everything built natively into C++ and Rust — no crypto wallets, no sponsored tiles, no extension clutter.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/feature-split-view.png" alt="Split Windows" width="100%" />
+      <p><strong>Split Windows</strong><br />
+      <sub>View and resize two websites side-by-side inside a single clean window for effortless multitasking.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/feature-wallpaper.png" alt="Adaptive Wallpaper and Live Motion" width="100%" />
+      <p><strong>Adaptive Photo &amp; Live Motion Wallpapers</strong><br />
+      <sub>Set photos or MP4/WebM/GIF motion wallpapers — Veloq auto-syncs accent colours across New Tab, Search, and AI Mode.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/feature-audio-pomodoro.png" alt="Audio Mixer and Pomodoro Timer" width="100%" />
+      <p><strong>Built-in Audio Mixer &amp; Pomodoro Timer</strong><br />
+      <sub>Control per-tab volume with ambient focus sounds and run deep-work sprints natively without extensions.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/feature-shield.png" alt="Native Rust Shield" width="100%" />
+      <p><strong>Native Rust Shield (<code>rust_shield.dll</code>)</strong><br />
+      <sub>High-speed ad and tracker blocking across YouTube and Search, compiled natively in Rust with zero bloat.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/feature-ai-search.png" alt="Veloq AI and Search" width="100%" />
+      <p><strong>Unified Veloq AI &amp; Search</strong><br />
+      <sub>Clean glass AI workspace with Selection AI Pill, Link Peek, and Frame-0 Zero-Flash dark mode.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/about-veloq.png" alt="About Veloq and Clean Settings" width="100%" />
+      <p><strong>100% Native Veloq Identity</strong><br />
+      <sub>De-branded settings, Mouse Gestures, Slash Snippets, Hover Preconnect, and full Extension Store compatibility.</sub></p>
+    </td>
+  </tr>
+</table>
+
+<details>
+  <summary><strong>Explore Redesigned Downloads &amp; History Pages</strong> (click to view)</summary>
+  <br />
+  <table>
+    <tr>
+      <td width="50%" valign="top">
+        <img src="assets/feature-downloads-history.png" alt="Veloq Downloads Manager" width="100%" />
+        <p align="center"><sub><strong>Glass Downloads Manager</strong> — Smart category filters for Documents, Images, Videos &amp; Installers.</sub></p>
+      </td>
+      <td width="50%" valign="top">
+        <img src="assets/feature-history.png" alt="Veloq History Page" width="100%" />
+        <p align="center"><sub><strong>Glass History Timeline</strong> — Instant search, date filters, and one-click cleanup.</sub></p>
+      </td>
+    </tr>
+  </table>
+</details>
 
 ---
 
-## 🎨 Interface & 4 Signature Themes
+## Signature Themes
 
-Switch your entire browser mood in one click—every theme flows seamlessly across the **Tab Strip, New Tab, Settings, Search, and AI Mode**, backed by Veloq's **Frame-0 Zero-Flash Engine** so dark tabs never blind you with a white flash.
+Four adaptive themes that flow seamlessly across tabs, New Tab, Settings, Search, and AI Mode.
 
 <table>
   <tr>
     <td width="50%" align="center">
       <img src="assets/theme-crystal.png" alt="Crystal Glass Theme" width="100%" />
-      <br />
-      <strong>Crystal Glass</strong><br />
-      <sub>Real full-window Windows 11 DWM Acrylic translucency that adapts live to your desktop.</sub>
+      <br /><strong>Crystal Glass</strong> &middot; <sub>Live Windows 11 DWM Acrylic</sub>
     </td>
     <td width="50%" align="center">
       <img src="assets/theme-velvet.png" alt="Velvet Mist Theme" width="100%" />
-      <br />
-      <strong>Velvet Mist</strong><br />
-      <sub>Soft lavender-tinted frosted glass crafted for calm, all-day reading.</sub>
+      <br /><strong>Velvet Mist</strong> &middot; <sub>Soft Lavender Frosted Glass</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="assets/theme-frost.png" alt="Pure Frost Theme" width="100%" />
-      <br />
-      <strong>Pure Frost</strong><br />
-      <sub>Crisp daylight minimalism with high-contrast ink and clean glass cards.</sub>
+      <br /><strong>Pure Frost</strong> &middot; <sub>Crisp Daylight Minimalism</sub>
     </td>
     <td width="50%" align="center">
       <img src="assets/theme-obsidian.png" alt="Obsidian Dark Theme" width="100%" />
-      <br />
-      <strong>Obsidian</strong><br />
-      <sub>Deep midnight dark theme tuned for late-night coding and focus.</sub>
+      <br /><strong>Obsidian</strong> &middot; <sub>Deep Midnight Focus</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## 🚀 Built-in Features
+## Comparison
 
-### 1. Split Windows — Side-by-Side Multitasking
-Open two pages side-by-side inside a single window—compare documentation and code, watch a lecture while taking notes, or drag and resize panels effortlessly without juggling multiple browser windows.
-
-<div align="center">
-  <img src="assets/feature-split-view.png" alt="Veloq Browser Split Windows Feature" width="92%" />
-</div>
-
----
-
-### 2. Adaptive Photo & Live Video Wallpapers
-Drop in any **custom photo or animated video wallpaper**. Veloq automatically analyses the image's dominant accent colour and light/dark brightness, then syncs the matching frosted palette not just on your New Tab—but all the way across **Search and AI Mode**.
-
-<div align="center">
-  <img src="assets/feature-wallpaper.png" alt="Veloq Adaptive Wallpaper Sync" width="92%" />
-</div>
-
----
-
-### 3. Built-in Audio Mixer & Pomodoro Focus Timer
-No extra extensions required. Control per-tab volume independently with the native **Audio Mixer** and run distraction-free deep-work sprints with the built-in **Pomodoro Timer** right from your browser UI.
-
-<div align="center">
-  <img src="assets/feature-audio-pomodoro.png" alt="Veloq Audio Mixer and Pomodoro Timer" width="92%" />
-</div>
-
----
-
-### 4. Native Rust Shield (`rust_shield.dll`) — Zero-Bloat Ad & Tracker Blocking
-Powered by a compiled Rust filtering engine embedded directly alongside the browser binary, Veloq blocks intrusive ads, trackers, YouTube pre-rolls, and Search promos natively—without Manifest V3 slowdown, crypto wallets, or sponsored feeds.
-
-<div align="center">
-  <img src="assets/feature-shield.png" alt="Veloq Native Rust Shield" width="92%" />
-</div>
-
----
-
-### 5. Unified Veloq Search & AI Mode
-Clean, theme-matched Search and AI Mode with zero nag banners, paired with **Selection AI Pill** (highlight any text on the web to ask AI instantly) and **Link Peek** (preview links without opening clutter tabs).
-
-<div align="center">
-  <img src="assets/feature-ai-search.png" alt="Veloq Search and AI Mode" width="92%" />
-</div>
-
----
-
-### 6. Redesigned Downloads, History, Settings & Power Tools
-Every internal page—**Downloads**, **History**, **Bookmarks**, **Settings**, and **Extensions**—is crafted to match your active Veloq glass theme.
-
-<details open>
-  <summary><strong>Preview Downloads &amp; History Interface</strong> (click to expand / collapse)</summary>
-  <br />
-  <div align="center">
-    <img src="assets/feature-downloads-history.png" alt="Veloq Downloads and History Pages" width="92%" />
-  </div>
-</details>
-
-<br />
-
-**Additional Power-User Tools Included Out of the Box:**
-- **Mouse Gestures:** Navigate back, forward, reload, or switch tabs with natural mouse sweeps.
-- **Slash Snippets:** Type custom short triggers in any text box to expand reusable text instantly.
-- **Hover Preconnect:** Pre-warms connections the moment you hover over a link for snappier page loads.
-- **Smart Dark Mode:** Automatic dark surface adaptation for bright websites.
-- **Full Extension Compatibility:** Supports extensions directly from the Extension Store.
-
----
-
-## 📊 How Veloq Compares
-
-| Feature | **Veloq Browser** | Chrome | Edge | Brave | Opera |
+| Feature | **Veloq** | Chrome | Edge | Brave | Opera |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Full-Window Live Crystal Glass (Acrylic) | **Yes** | No | Partial | No | No |
+| Full-Window Live Acrylic Glass | **Yes** | No | Partial | No | No |
 | Split Windows Multitasking | **Yes** | No | Yes | Yes | Partial |
-| Photo & Live Video Wallpaper Sync (to Search/AI) | **Yes** | New Tab only | New Tab only | New Tab only | New Tab only |
-| Native Rust Adblocker (Zero Crypto / Bloat) | **Yes** | No | Basic | Yes (Crypto UI) | Basic (Sponsored) |
-| Built-in Audio Mixer & Pomodoro Timer | **Yes** | Extension | No | No | No |
-| Frame-0 Zero-Flash Search & AI Skin | **Yes** | No | No | No | No |
-| Link Peek, Selection AI Pill, Gestures & Snippets | **Yes** | Extensions | Limited | No | Partial |
+| Live Video Wallpaper + Auto Theme Sync | **Yes** | No | No | No | No |
+| Native Rust Adblocker (Zero Crypto/Ads) | **Yes** | No | Basic | Crypto UI | Sponsored |
+| Built-in Audio Mixer &amp; Pomodoro | **Yes** | Extension | No | No | No |
+| Frame-0 Zero-Flash Search &amp; AI UI | **Yes** | No | No | No | No |
 
 ---
 
-## 📥 How to Download & Install (Windows)
+## Download & Installation
 
-This README does not host the binary directly—all official installers are published on the GitHub **Releases** page.
+Installers are hosted on the GitHub **Releases** page (not inside this README):
 
-1. Open the official **[Veloq Browser Releases Page](https://github.com/KULDEEPDEV432/Veloq-browser/releases)**.
-2. Under the latest release (**v1.0.0**), expand **Assets** and download **`Veloq_Browser_Setup.exe`**.
-3. Run the installer and follow the setup wizard.
+1. Visit the **[Veloq Browser Releases Page](https://github.com/KULDEEPDEV432/Veloq-browser/releases)**.
+2. Open the latest release (**v1.0.0**) → expand **Assets** → download **`Veloq_Browser_Setup.exe`**.
+3. Run the installer to set up Veloq Browser.
 
-**Release Verification (v1.0.0 — Windows x64):**
-- **Installer:** `Veloq_Browser_Setup.exe` (`163.56 MB`)
-- **System Requirements:** Windows 10 / Windows 11 (64-bit)
-- **SHA-256 Checksum:**
-  ```text
-  0B19D9330580CAFB79F165F38FE5FF4AB527BA251A0A73D61A69A81CB30794D7
+| Detail | Value |
+| :--- | :--- |
+| **Installer** | `Veloq_Browser_Setup.exe` (`163.56 MB`) |
+| **System** | Windows 10 / Windows 11 (64-bit) |
+| **SHA-256** | `0B19D9330580CAFB79F165F38FE5FF4AB527BA251A0A73D61A69A81CB30794D7` |
+
+> **Windows SmartScreen Note:** As an independent unsigned first release, Windows may show a SmartScreen prompt on first launch. Click **More info → Run anyway** to install, and verify the SHA-256 checksum above with `Get-FileHash Veloq_Browser_Setup.exe -Algorithm SHA256`.
+
+---
+
+## Platform Roadmap
+
+| Platform | Status | Target Package |
+| :--- | :--- | :--- |
+| **Windows (x64)** | Available Now (`v1.0.0`) | `.exe` Installer |
+| **Android** | Coming Soon | `.apk` (ARM64) |
+| **macOS** | Coming Soon | `.dmg` (Apple Silicon &amp; Intel) |
+| **Linux** | Coming Soon | `.deb` / `.AppImage` |
+
+---
+
+## Build from Source
+
+<details>
+  <summary><strong>Click to expand full manual Windows build instructions</strong></summary>
+
+  <br />
+
+  > Full Veloq source overlay and Chromium patch tree will be published here alongside multi-OS support.
+
+  ### Prerequisites (Windows x64)
+  - Windows 10/11 (64-bit), 16 GB+ RAM (32 GB recommended), 120 GB+ free SSD space
+  - **Visual Studio 2022** (*Desktop development with C++* + Windows 11 SDK)
+  - **Google `depot_tools`** in `PATH` (`DEPOT_TOOLS_WIN_TOOLCHAIN=0`)
+  - **Rust &amp; Cargo** (`x86_64-pc-windows-msvc`) for `rust_shield.dll`
+  - **Inno Setup 6** (optional, for packaging `Veloq_Browser_Setup.exe`)
+
+  ### Build Steps
+  ```powershell
+  # 1. Fetch Chromium source
+  mkdir C:\chromium && cd C:\chromium
+  fetch --nohooks chromium
+  cd C:\chromium\src && gclient runhooks
+
+  # 2. Clone Veloq repo & apply Veloq overlay / patches onto C:\chromium\src
+  git clone [https://github.com/KULDEEPDEV432/Veloq-browser.git](https://github.com/KULDEEPDEV432/Veloq-browser.git) C:\veloq-src
+
+  # 3. Compile Native Rust Shield
+  cd C:\veloq-src\rust_shield
+  cargo build --release
+  Copy-Item target\release\rust_shield.dll C:\chromium\src\out\VeloqRelease\ -Force
+
+  # 4. Generate GN config & compile Veloq
+  cd C:\chromium\src
+  gn gen out\VeloqRelease --args="is_debug=false is_component_build=false is_official_build=false symbol_level=0 enable_nacl=false proprietary_codecs=true ffmpeg_branding=\"Chrome\" use_official_google_api_keys=false"
+  autoninja -C out\VeloqRelease chrome
+
+  # 5. Launch or build installer
+  Copy-Item out\VeloqRelease\chrome.exe out\VeloqRelease\veloq.exe -Force
+  .\out\VeloqRelease\veloq.exe
