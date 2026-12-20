@@ -1,0 +1,29 @@
+target_cpu = "x64"
+
+# Standalone Release Build (16GB RAM + Inno Setup safe)
+is_debug = false
+is_component_build = false
+is_official_build = false
+dcheck_always_on = false
+
+# RAM aur Disk bachane ke liye debug symbols & heavy LTO off
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+use_thin_lto = false
+is_cfi = false
+use_lld = true
+
+# Media Codecs (MP4 / H.264 / AAC / Widevine)
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"
+enable_widevine = true
+
+# Privacy & Telemetry Off
+google_api_key = ""
+google_default_client_id = ""
+google_default_client_secret = ""
+use_official_google_api_keys = false
+enable_reporting = false
+enable_updater = false
+disable_fieldtrial_testing_config = true
