@@ -1,0 +1,18 @@
+# Copyright 2026 The Veloq Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+source_set("velocity") {
+  sources = [
+    "veloq_velocity_engine.cc",
+    "veloq_velocity_engine.h",
+    "veloq_workspace_service.cc",
+    "veloq_workspace_service.h",
+  ]
+
+  deps = [
+    "//base",
+    "//components/prefs",
+    "//url",
+  ]
+}

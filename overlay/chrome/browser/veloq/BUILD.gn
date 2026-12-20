@@ -1,0 +1,45 @@
+source_set("veloq_shield") {
+  sources = [
+    "veloq_shield_bridge.cc",
+    "veloq_shield_bridge.h",
+    "veloq_shield_frame_host.cc",
+    "veloq_shield_frame_host.h",
+  ]
+  deps = [
+    "//base",
+    "//chrome/common/veloq:veloq_shield_mojom",
+    "//content/public/browser",
+    "//mojo/public/cpp/bindings",
+    "//net",
+    "//services/network/public/cpp",
+    "//services/network/public/mojom",
+    "//url",
+  ]
+}
+
+source_set("veloq_webui") {
+  sources = [
+    "veloq_web_ui.cc",
+    "veloq_web_ui.h",
+  ]
+  deps = [
+    ":veloq_shield",
+    "//base",
+    "//chrome/common",
+    "//chrome/common:constants",
+    "//content/public/browser",
+    "//content/public/common",
+    "//services/network/public/mojom",
+  ]
+}
+
+group("veloq") {
+  public_deps = [
+    ":veloq_shield",
+    ":veloq_webui",
+    "//chrome/browser/veloq/features:features",
+    "//chrome/browser/veloq/interactions_host:interactions_host",
+    "//chrome/browser/veloq/velocity:velocity",
+    "//chrome/browser/veloq/webui_host:webui_host",
+  ]
+}

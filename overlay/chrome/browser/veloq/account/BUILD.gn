@@ -1,0 +1,32 @@
+# Copyright 2026 The Veloq Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+source_set("account") {
+  sources = [
+    "veloq_google_account_navigation_throttle.cc",
+    "veloq_google_account_navigation_throttle.h",
+    "veloq_google_account_service.cc",
+    "veloq_google_account_service.h",
+  ]
+
+  public_deps = [
+    "//base",
+    "//content/public/browser",
+    "//mojo/public/cpp/bindings",
+    "//services/network/public/mojom",
+  ]
+
+  deps = [
+    "//chrome/browser:browser_process",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/profiles:profile_manager",
+    "//net",
+    "//services/data_decoder/public/cpp",
+    "//services/network/public/cpp",
+    "//skia",
+    "//ui/base",
+    "//ui/gfx",
+    "//url",
+  ]
+}

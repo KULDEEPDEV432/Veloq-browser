@@ -1,0 +1,14 @@
+out/
+target/
+stage/
+Output/
+Veloq_Backups/
+Veloq_Release/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.lib
+*.pak
+*.zip
+.env

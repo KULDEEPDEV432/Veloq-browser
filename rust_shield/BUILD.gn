@@ -1,0 +1,86 @@
+# BUILD.gn – Veloq rust_shield
+# Integrates the Rust static library into Chromium's GN build graph.
+# This file is copied into //veloq/rust_shield/BUILD.gn during 02_fetch_and_patch.sh.
+#
+# Usage in dependent GN targets:
+#   deps = [ "//veloq/rust_shield:rust_shield" ]
+#   include_dirs = [ "//veloq/rust_shield/src" ]   # for shield_ffi.h
+#   libs = get_target_outputs(":rust_shield")
+
+import("//build/config/rust.gni")
+import("//build/rust/cargo_crate.gni")
+
+# The pre-built .lib / .a produced by build_cargo_win64.py during the
+# cloud build.  When building locally on Linux targeting Windows we invoke
+# the Python helper from a GN action below.
+
+# ── Pre-built static library (normal build flow) ──────────────────────────────
+static_library("rust_shield_prebuilt") {
+  # The python build script places the artifact here.
+  visibility = [ ":rust_shield" ]
+
+  if (target_os == "win") {
+    libs = [ "//veloq/rust_shield/out/x86_64-pc-windows-msvc/release/rust_shield.lib" ]
+  } else {
+    libs = [ "//veloq/rust_shield/out/release/librust_shield.a" ]
+  }
+}
+
+# ── Build action – compiles Rust via build_cargo_win64.py ─────────────────────
+action("rust_shield_build") {
+  script = "//veloq/rust_shield/build_cargo_win64.py"
+
+  inputs = [
+    "//veloq/rust_shield/Cargo.toml",
+    "//veloq/rust_shield/build.rs",
+    "//veloq/rust_shield/src/lib.rs",
+  ]
+
+  if (target_os == "win") {
+    _lib_out = "$root_build_dir/../../veloq/rust_shield/out/x86_64-pc-windows-msvc/release/rust_shield.lib"
+    _hdr_out = "$root_build_dir/../../veloq/rust_shield/src/shield_ffi.h"
+  } else {
+    _lib_out = "$root_build_dir/../../veloq/rust_shield/out/release/librust_shield.a"
+    _hdr_out = "$root_build_dir/../../veloq/rust_shield/src/shield_ffi.h"
+  }
+
+  outputs = [
+    _lib_out,
+    _hdr_out,
+  ]
+
+  args = [
+    "--manifest-dir",
+    rebase_path("//veloq/rust_shield", root_build_dir),
+    "--out-dir",
+    rebase_path("//veloq/rust_shield/out", root_build_dir),
+    "--target-os",
+    target_os,
+    "--target-cpu",
+    target_cpu,
+  ]
+}
+
+# ── Public target that patches/04 and URLLoaderThrottle depend on ─────────────
+source_set("rust_shield") {
+  public_deps = [ ":rust_shield_build" ]
+
+  public_configs = [ ":rust_shield_config" ]
+
+  if (target_os == "win") {
+    libs = [ "//veloq/rust_shield/out/x86_64-pc-windows-msvc/release/rust_shield.lib" ]
+    # Windows system imports needed by the Rust stdlib + adblock
+    libs += [
+      "ws2_32.lib",
+      "ntdll.lib",
+      "userenv.lib",
+      "bcrypt.lib",
+    ]
+  } else {
+    libs = [ "//veloq/rust_shield/out/release/librust_shield.a" ]
+  }
+}
+
+config("rust_shield_config") {
+  include_dirs = [ "//veloq/rust_shield/src" ]
+}

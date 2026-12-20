@@ -1,0 +1,23 @@
+module veloq.mojom;
+
+struct VeloqInteractionConfig {
+  bool gestures_enabled;
+  bool selection_pill_enabled;
+  bool hover_preconnect_enabled;
+  bool smart_dark_enabled;
+  map<string, string> slash_snippets;
+  string veloq_theme;
+  string wallpaper_mode;
+  string wallpaper_accent;
+  bool wallpaper_is_dark;
+  string wallpaper_data_url;
+};
+
+interface VeloqInteractionHost {
+  ExecuteGestureAction(string action);
+  SendSelectionToAi(string selected_text, string task, string page_url);
+  PeekLink(string url);
+  CopyCleanText(string plain_text);
+  [Sync]
+  RequestInteractionConfig(string origin) => (VeloqInteractionConfig config);
+};

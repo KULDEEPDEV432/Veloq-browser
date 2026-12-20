@@ -1,0 +1,28 @@
+import("//mojo/public/tools/bindings/mojom.gni")
+
+mojom("veloq_interactions_mojom") {
+  sources = [
+    "veloq_interactions.mojom",
+  ]
+}
+
+source_set("interactions") {
+  sources = [
+    "veloq_interaction_agent.cc",
+    "veloq_interaction_agent.h",
+    "veloq_runtime_scripts.h",
+  ]
+
+  public_deps = [ "//v8:v8_headers" ]
+
+  deps = [
+    ":veloq_interactions_mojom",
+    "//base",
+    "//gin",
+    "//content/public/common",
+    "//content/public/renderer",
+    "//mojo/public/cpp/bindings",
+    "//third_party/blink/public:blink_headers",
+    "//url",
+  ]
+}

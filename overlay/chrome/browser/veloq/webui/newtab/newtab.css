@@ -1,0 +1,674 @@
+:root {
+  --veloq-wall-dark: linear-gradient(135deg, #0b1220 0%, #162238 45%, #0b1220 100%);
+  --veloq-wall-aurora: radial-gradient(circle at 20% 30%, rgba(59,130,246,0.25), transparent 45%),
+                       radial-gradient(circle at 80% 70%, rgba(168,85,247,0.20), transparent 45%);
+  --veloq-wall-ocean: radial-gradient(circle at 30% 20%, rgba(14,165,233,0.22), transparent 40%),
+                      radial-gradient(circle at 70% 80%, rgba(56,189,248,0.18), transparent 40%);
+  --veloq-wall-sunset: radial-gradient(circle at 25% 25%, rgba(251,113,133,0.18), transparent 45%),
+                       radial-gradient(circle at 75% 75%, rgba(249,115,22,0.16), transparent 45%);
+  --veloq-wall-carbon: repeating-conic-gradient(from 90deg, #0f172a 0deg 90deg, #1e293b 90deg 180deg);
+  --veloq-wall-mist: linear-gradient(135deg, #f1f5fd 0%, #e2ecfa 50%, #f1f5fd 100%);
+}
+
+/* --- Page shell --- */
+.nt-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 28px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Wallpaper layer --- */
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 1s ease, background 1s ease;
+  will-change: opacity;
+}
+.wallpaper.daylight { background: var(--veloq-wall-mist); }
+.wallpaper.midnight { background: var(--veloq-wall-dark); }
+.wallpaper.ocean {
+  background: var(--veloq-wall-dark);
+  background-image: var(--veloq-wall-ocean), var(--veloq-wall-dark);
+}
+.wallpaper.aurora {
+  background: var(--veloq-wall-dark);
+  background-image: var(--veloq-wall-aurora), var(--veloq-wall-dark);
+}
+.wallpaper.sunset {
+  background: var(--veloq-wall-dark);
+  background-image: var(--veloq-wall-sunset), var(--veloq-wall-dark);
+}
+.wallpaper.carbon { background: var(--veloq-wall-carbon); }
+.wallpaper.custom { background-size: cover; background-position: center; }
+
+/* Frosted overlay for text legibility over wallpapers */
+.wallpaper-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.6s ease;
+}
+html[data-theme="daylight"] .wallpaper-overlay { background: rgba(255, 255, 255, 0.30); }
+html[data-theme="ocean"] .wallpaper-overlay { background: rgba(10, 20, 40, 0.42); }
+html[data-theme="sunset"] .wallpaper-overlay { background: rgba(30, 16, 12, 0.42); }
+html[data-theme="emerald"] .wallpaper-overlay { background: rgba(12, 26, 20, 0.42); }
+html[data-theme="midnight"] .wallpaper-overlay { background: rgba(8, 10, 20, 0.55); }
+
+/* --- Top pill cluster (top-right floating) --- */
+.nt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.nt-brand-area {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.nt-brand-text strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.nt-brand-text span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.nt-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.pill-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.pill-btn:active { transform: translateY(0); }
+.pill-btn .pill-icon { width: 14px; height: 14px; }
+
+.pill-active { background: var(--accent-grad); color: #ffffff; border-color: transparent; }
+
+/* --- Hero center (breathing room) --- */
+.nt-hero {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.nt-clock-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nt-greeting {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0 0 10px;
+  line-height: 1.12;
+}
+
+.nt-subtitle {
+  font-size: 15px;
+  color: var(--text-soft);
+  margin: 0 0 34px;
+}
+
+/* Glass search bar */
+.search-shell { position: relative; text-align: left; }
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-solid);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 8px 12px 8px 18px;
+  box-shadow: var(--shadow-lg);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.18);
+  transform: translateY(-2px);
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  padding: 6px 4px;
+  font-size: 16px;
+  color: var(--text);
+  flex: 1;
+  box-shadow: none !important;
+}
+.search-box input:focus { outline: none; }
+
+.search-box .search-icon { color: var(--text-muted); width: 18px; height: 18px; }
+
+.ai-mode-pill {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #ec4899 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 9px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+  cursor: pointer;
+  transition: filter 0.14s ease, transform 0.14s ease;
+}
+.ai-mode-pill:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.ai-mode-pill:active { transform: translateY(0); }
+
+.btn-primary.btn-pill {
+  background: var(--accent-grad);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+  padding: 10px 22px;
+}
+.btn-primary.btn-pill:hover {
+  background: var(--accent-grad);
+  filter: brightness(1.07);
+  color: #ffffff;
+}
+
+/* Engine selector (inline chips under search) */
+.engine-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.engine-chip {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
+}
+.engine-chip:hover:not(.active) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.engine-chip.active {
+  background: var(--accent-grad);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+/* Suggest menu */
+.suggest-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  z-index: 60;
+}
+.suggest-item {
+  width: 100%;
+  justify-content: flex-start;
+  border: none;
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.suggest-item:hover { background: var(--accent-soft); }
+.suggest-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.suggest-meta strong { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.suggest-meta span { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* --- Speed Dial --- */
+.sd-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 44px auto 26px;
+  max-width: 1000px;
+}
+.sd-tile {
+  position: relative;
+  width: 104px;
+  padding: 14px 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.sd-tile:hover {
+  transform: translateY(-3px);
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+.sd-title { font-size: 12px; font-weight: 600; text-align: center; max-width: 88px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sd-del {
+  position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; padding: 0;
+  border-radius: 50%; opacity: 0; background: var(--surface-solid); color: var(--danger);
+  border: 1px solid var(--border); cursor: pointer;
+}
+.sd-tile:hover .sd-del { opacity: 1; }
+.sd-add-icon {
+  width: 44px; height: 44px; border-radius: 13px; border: 2px dashed var(--border-strong);
+  display: grid; place-items: center; color: var(--accent); background: var(--accent-soft);
+}
+
+/* --- Zen / Discover layout switching --- */
+.discover-section { display: block; }
+.zen-mode .discover-section { display: none !important; }
+
+/* --- Discover feed --- */
+.feed-section {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px 24px;
+  box-shadow: var(--shadow-md);
+}
+.feed-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+}
+.feed-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+}
+.news-card {
+  grid-column: span 4;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden; display: flex; flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.news-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+.news-card.hero-card { grid-column: span 8; }
+.news-art { height: 118px; padding: 14px 16px; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+.news-card.hero-card .news-art { height: 150px; }
+.news-art-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.news-cat-pill { background: rgba(255,255,255,0.22); color: #ffffff; padding: 3px 10px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.news-source-tag { font-size: 12px; font-weight: 600; opacity: 0.92; }
+.news-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.news-body h3 { margin: 0; font-size: 15px; line-height: 1.38; font-weight: 700; }
+.news-card.hero-card .news-body h3 { font-size: 19px; }
+.news-body p { margin: 0; font-size: 12.5px; color: var(--text-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.news-foot { margin-top: auto; padding-top: 6px; font-size: 11.5px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+.news-art { position: relative; isolation: isolate; overflow: hidden; }
+.news-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.62); z-index: -1; }
+
+.recent-card {
+  grid-column: span 4;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.recent-card h3 { margin: 0; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+.recent-item {
+  width: 100%; justify-content: flex-start; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid transparent; background: var(--surface-muted); text-align: left; cursor: pointer;
+}
+.recent-item:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+
+.feed-grid.compact .news-art { height: 54px; padding: 10px 14px; }
+.feed-grid.compact .news-card.hero-card { grid-column: span 4; }
+.feed-grid.compact .news-card.hero-card .news-body h3 { font-size: 15px; }
+
+@media (max-width: 960px) {
+  .news-card, .news-card.hero-card, .recent-card { grid-column: span 6; }
+}
+@media (max-width: 640px) {
+  .news-card, .news-card.hero-card, .recent-card { grid-column: span 12; }
+  .nt-greeting { font-size: 26px; }
+}
+
+/* Footer */
+.veloq-footer {
+  text-align: center; padding: 24px 16px; color: var(--text-secondary);
+  font-size: 12px; color: var(--text-muted);
+}
+
+/* Reuse shared base classes */
+.status-pill, .brand-mark, .quick-strip, .quick-btn, .stat-grid-3, .stat-mini, .capture-preview {
+  /* keep shared styles from theme.css */
+}
+.status-pill {
+  border-radius: var(--radius-pill); padding: 6px 13px; font-size: 12.5px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+
+/* === VELOQ NEWTAB LAYOUT FIX === */
+.nt-greeting {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-bottom: 18px !important;
+  line-height: 1.25 !important;
+}
+.nt-greeting strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.nt-greeting span {
+  display: block;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+/* === VELOQ 4-THEME FULL PAGE SYNC === */
+/* Override default .wallpaper.daylight solid white so EVERY theme covers 100% of New Tab */
+html[data-theme="frost"] .wallpaper:not(.custom):not(.custom-photo):not(.custom-animated),
+html[data-theme="daylight"] .wallpaper:not(.custom):not(.custom-photo):not(.custom-animated) {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(125, 211, 252, 0.45), transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(196, 181, 253, 0.34), transparent 44%),
+    radial-gradient(circle at 50% 92%, rgba(153, 246, 228, 0.28), transparent 48%),
+    linear-gradient(160deg, #e8f2fd 0%, #f4f7fe 50%, #eef9fb 100%) !important;
+  filter: none !important;
+  transform: none !important;
+}
+html[data-theme="frost"] .wallpaper-overlay,
+html[data-theme="daylight"] .wallpaper-overlay {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* 2) Obsidian: true deep velvet black across the ENTIRE page (zero white leak) */
+html[data-theme="obsidian"] .wallpaper:not(.custom):not(.custom-photo):not(.custom-animated),
+html[data-theme="onyx"] .wallpaper:not(.custom):not(.custom-photo):not(.custom-animated),
+html[data-theme="midnight"] .wallpaper:not(.custom):not(.custom-photo):not(.custom-animated),
+html[data-theme="dark"] .wallpaper:not(.custom):not(.custom-photo):not(.custom-animated) {
+  background:
+    radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.16), transparent 40%),
+    radial-gradient(circle at 84% 18%, rgba(129, 140, 248, 0.16), transparent 44%),
+    radial-gradient(circle at 50% 94%, rgba(14, 165, 233, 0.10), transparent 48%),
+    linear-gradient(160deg, #05070c 0%, #0a0e18 52%, #060910 100%) !important;
+  filter: none !important;
+  transform: none !important;
+}
+html[data-theme="obsidian"] .wallpaper-overlay,
+html[data-theme="onyx"] .wallpaper-overlay,
+html[data-theme="midnight"] .wallpaper-overlay,
+html[data-theme="dark"] .wallpaper-overlay {
+  background: rgba(5, 7, 12, 0.28) !important;
+}
+
+/* 3) Velvet Mist: unmistakable soft lavender + warm peach + misty sky pastel blend */
+html[data-theme="velvet"] .wallpaper:not(.custom):not(.custom-photo):not(.custom-animated),
+html[data-theme="aurora"] .wallpaper:not(.custom):not(.custom-photo):not(.custom-animated) {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(167, 139, 250, 0.56), transparent 46%),
+    radial-gradient(circle at 86% 14%, rgba(251, 146, 60, 0.34), transparent 46%),
+    radial-gradient(circle at 52% 90%, rgba(125, 211, 252, 0.44), transparent 50%),
+    linear-gradient(150deg, #e7dcfb 0%, #fce8ec 50%, #dff0fc 100%) !important;
+  filter: none !important;
+  transform: none !important;
+}
+html[data-theme="velvet"] .wallpaper-overlay,
+html[data-theme="aurora"] .wallpaper-overlay {
+  background: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* 4) Crystal Glass: True Clear Frosted Desktop Wallpaper (White stays bright glass!) */
+html[data-theme="crystal"] .wallpaper:not(.custom):not(.custom-photo):not(.custom-animated) {
+  background-color: #eef3f9 !important;
+  background-image: url('/desktop-wallpaper.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  filter: blur(16px) saturate(122%) !important;
+  transform: scale(1.08) !important;
+}
+html[data-theme="crystal"] .wallpaper-overlay {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(241, 246, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.28) 100%
+  ) !important;
+}
+
+/* Ensure EVERY New Tab surface, card, chip & text respects active theme */
+body.newtab-body,
+.nt-wrap,
+.nt-greeting strong,
+.nt-brand-text strong,
+.discover-header h2,
+.news-body h3,
+.recent-title {
+  color: var(--text) !important;
+}
+
+.nt-greeting span,
+.nt-brand-text span,
+.news-meta,
+.recent-sub,
+.sd-label {
+  color: var(--text-muted) !important;
+}
+
+.nt-clock-row,
+.search-box,
+.sd-tile,
+.discover-section,
+.discover-shell,
+.discover-card,
+.news-card,
+.recent-card,
+.recent-panel,
+.engine-chip:not(.active),
+.veloq-footer {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  backdrop-filter: blur(14px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(155%) !important;
+}
+
+.sd-tile:hover,
+.news-card:hover,
+.recent-card:hover,
+.engine-chip:not(.active):hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.search-box input {
+  color: var(--text) !important;
+}
+.search-box input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.discover-section {
+  border-radius: 22px !important;
+  padding: 20px !important;
+}
+/* Animated & Custom Wallpaper Layer */
+.wallpaper.custom-photo,
+.wallpaper.custom-animated {
+  background-size: cover !important;
+  background-position: center !important;
+  filter: none !important;
+  transform: none !important;
+  overflow: hidden !important;
+}
+#veloq-wallpaper-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+html[data-custom-wall="1"] .wallpaper-overlay {
+  backdrop-filter: blur(4px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(4px) saturate(120%) !important;
+  background: rgba(15, 23, 42, 0.14) !important;
+}
+html[data-custom-wall="1"][data-wall-dark="1"] .wallpaper-overlay {
+  background: rgba(6, 10, 18, 0.34) !important;
+}
+html[data-theme="crystal"][data-wall-dark="1"] .wallpaper-overlay {
+  background: linear-gradient(155deg, rgba(10, 14, 24, 0.34) 0%, rgba(16, 22, 34, 0.26) 50%, rgba(10, 14, 24, 0.40) 100%) !important;
+}
+/* VELOQ_TRUE_CRYSTAL_NEWTAB_V2: True live see-through Acrylic + guaranteed Custom Photo <img> visibility */
+html[data-theme="crystal"]:not([data-custom-wall="1"]),
+html[data-theme="crystal"]:not([data-custom-wall="1"]) body {
+  background: transparent !important;
+}
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .wallpaper:not(.custom):not(.custom-photo):not(.custom-animated) {
+  background: transparent !important;
+  background-image: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .wallpaper-overlay {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .wallpaper-overlay {
+  background: rgba(8, 12, 22, 0.16) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Guaranteed PNG/JPG/WebP custom photo layer (cannot be overridden by any theme rule) */
+#veloq-wall-photo {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+html[data-custom-wall="1"] .wallpaper {
+  background: #0b101d !important;
+  filter: none !important;
+  transform: none !important;
+}
+/* VELOQ_CRYSTAL_NEWTAB_CRISP_V3: Balanced see-through frosted glass + unmistakable text legibility */
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .wallpaper-overlay {
+  background: rgba(245, 249, 255, 0.36) !important;
+}
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .wallpaper-overlay {
+  background: rgba(8, 12, 22, 0.40) !important;
+}
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .hero-greeting,
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .hero-sub,
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .sd-title,
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .section-title,
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .top-bar {
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.65);
+}
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .hero-greeting,
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .hero-sub,
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .sd-title,
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .section-title,
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .top-bar {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .search-box,
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .sd-tile,
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .feed-card,
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .pill-btn,
+html[data-theme="crystal"]:not([data-custom-wall="1"]) .btn-pill {
+  background: rgba(255, 255, 255, 0.68) !important;
+  border-color: rgba(255, 255, 255, 0.86) !important;
+  color: #0b1220 !important;
+}
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .search-box,
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .sd-tile,
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .feed-card,
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .pill-btn,
+html[data-theme="crystal"][data-wall-dark="1"]:not([data-custom-wall="1"]) .btn-pill {
+  background: rgba(14, 20, 34, 0.64) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+}

@@ -1,0 +1,10 @@
+COMPANY_FULLNAME=Veloq Browser - Kuldeep Prajapati
+COMPANY_SHORTNAME=Veloq
+PRODUCT_FULLNAME=Veloq Browser
+PRODUCT_SHORTNAME=Veloq
+PRODUCT_INSTALLER_FULLNAME=Veloq Browser Installer
+PRODUCT_INSTALLER_SHORTNAME=Veloq Installer
+COPYRIGHT=Copyright 2026 Veloq Browser - Kuldeep Prajapati. All rights reserved.
+MAC_BUNDLE_ID=org.chromium.Chromium
+MAC_CREATOR_CODE=Cr24
+MAC_TEAM_ID=

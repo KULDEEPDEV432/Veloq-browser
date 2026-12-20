@@ -1,0 +1,18 @@
+source_set("interactions_host") {
+  sources = [
+    "veloq_interaction_config_store.h",
+    "veloq_interaction_config_store.cc",
+    "veloq_interaction_host_impl.h",
+    "veloq_interaction_host_impl.cc",
+  ]
+
+  deps = [
+    "//chrome/renderer/veloq/interactions:veloq_interactions_mojom",
+    "//base",
+    "//content/public/browser",
+    "//mojo/public/cpp/bindings",
+    "//ui/base",
+    "//ui/base/clipboard",
+    "//url",
+  ]
+}

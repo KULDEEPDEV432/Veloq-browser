@@ -1,0 +1,50 @@
+# Copyright 2026 The Veloq Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//tools/grit/grit_rule.gni")
+
+grit("resources") {
+  deps = [ "//chrome/browser/veloq/features:bindings_js" ]
+  source = "veloq_webui_resources.grd"
+  outputs = [
+    "grit/veloq_webui_resources.h",
+    "grit/veloq_webui_resources_map.cc",
+    "grit/veloq_webui_resources_map.h",
+    "veloq_webui_resources.pak",
+  ]
+  output_dir = "$root_gen_dir/chrome/browser/veloq/webui_host"
+}
+
+source_set("webui_host") {
+  sources = [
+    "veloq_browser_data_provider.cc",
+    "veloq_browser_data_provider.h",
+    "veloq_webui_controller.cc",
+    "veloq_webui_controller.h",
+  ]
+
+  deps = [
+    ":resources",
+    "//base",
+    "//chrome/browser/history:history",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/veloq:veloq_shield",
+    "//chrome/browser/veloq/features:features",
+    "//chrome/browser/veloq/features:mojo_bindings",
+    "//components/download/public/common:public",
+    "//components/history/core/browser",
+    "//components/keyed_service/core",
+    "//content/public/browser",
+    "//content/public/common",
+    "//mojo/public/cpp/bindings",
+    "//net",
+    "//services/network/public/mojom",
+    "//services/network/public/cpp",
+    "//services/data_decoder/public/cpp",
+    "//ui/gfx",
+    "//ui/base",
+    "//ui/webui",
+    "//url",
+  ]
+}

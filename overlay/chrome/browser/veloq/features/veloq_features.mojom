@@ -1,0 +1,234 @@
+// Copyright 2026 The Veloq Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+module veloq.mojom;
+
+// Represents an individual item in the ClipVault.
+struct ClipItem {
+  string id;
+  string text;
+  string category;          // "link" | "code" | "otp" | "text"
+  int64 timestamp_ms;
+  int32 expires_in_sec;     // -1 for no expiration, >0 for expiring OTPs
+  bool pinned;
+  bool in_queue;
+};
+
+// Represents an active or completed download entry.
+struct DownloadEntry {
+  string id;
+  string file_name;
+  string url;
+  string mime_type;
+  int64 total_bytes;
+  int64 received_bytes;
+  string state;              // "in_progress" | "complete" | "cancelled" | "interrupted" | "paused"
+  string target_path;
+};
+
+// Represents a browsing history entry.
+struct HistoryEntry {
+  string id;
+  string url;
+  string title;
+  int64 last_visit_time_ms;
+  int32 visit_count;
+};
+
+// Represents live Veloq Shield statistics.
+struct ShieldStats {
+  uint64 ads_blocked;
+  uint64 trackers_blocked;
+  uint64 data_saved_kb;
+  uint64 time_saved_ms;
+  int32 shield_level;
+  bool safepay_enabled;
+  uint64 bytes_saved;
+  uint64 ms_saved;
+  uint64 fp_normalized;
+  uint64 clipboard_blocked;
+  uint64 safepay_passed;
+  uint64 neutralized_ads;
+  string mode;
+};
+
+// Represents the real-time Autopilot engine state.
+struct AutopilotState {
+  string mode;               // "auto" | "gaming" | "safepay" | "focus"
+  uint64 ram_mb;
+  int32 frozen_tabs;
+  int32 focus_remaining_sec;
+};
+
+// Represents per-tab audio state and volume booster info.
+struct TabAudioInfo {
+  int32 tab_id;
+  string title;
+  string domain;
+  int32 gain_percent;        // 0% to 300%
+  bool muted;
+};
+
+// Represents the result of Windows WinRT OCR extraction.
+struct OcrResult {
+  string text;
+  string language;
+  int64 duration_ms;
+  bool success;
+};
+
+struct NewsArticle {
+  string title;
+  string url;
+  string source;
+  string published_at;
+  string image_url;
+  string category;
+  string summary;
+};
+
+// Represents a single web search result returned by VeloqSearch.
+struct VeloqSearchResult {
+  string title;
+  string url;
+  string snippet;
+  string favicon;
+};
+
+struct Shortcut {
+  string id;
+  string title;
+  string url;
+};
+
+struct Workspace {
+  string id;
+  string name;
+  string color;
+  array<string> urls;
+};
+
+struct OpenTab {
+  int32 tab_id;
+  string title;
+  string url;
+  bool is_active;
+  bool is_audible;
+  bool is_pinned;
+  bool is_discarded;
+};
+
+struct PageContext {
+  string title;
+  string url;
+  string text;
+  string selection;
+};
+
+// Observer for pushing updates from Browser process to WebUI Page.
+interface VeloqFeaturesObserver {
+  OnClipboardUpdated(array<ClipItem> items);
+  OnAutopilotStateChanged(AutopilotState state);
+  OnTabAudioChanged(array<TabAudioInfo> audios);
+  OnOcrCompleted(OcrResult result);
+  OnDownloadsUpdated(array<DownloadEntry> downloads);
+  OnShieldStatsUpdated(ShieldStats stats);
+};
+
+// Primary Mojo interface connecting Veloq WebUI frontend to native C++ backend.
+interface VeloqFeaturesHandler {
+  GetDiscoverFeed(string category) => (array<NewsArticle> articles);
+  RefreshDiscoverFeed(string category) => (array<NewsArticle> articles);
+  GetWeather() => (string temp_c, string condition, string location);
+  EditShortcut(string id, string title, string url) => (bool success);
+  GetShortcuts() => (array<Shortcut> shortcuts);
+  AddShortcut(string title, string url) => (bool success);
+  RemoveShortcut(string id) => (bool success);
+  ReorderShortcuts(array<string> ids) => (bool success);
+  SaveScratchpad(string content) => (bool success);
+  GetVeloqPrefs() => (map<string, string> prefs);
+  SetVeloqPrefs(map<string, string> prefs) => (bool success);
+  GetWorkspaces() => (array<Workspace> workspaces);
+  SaveCurrentAsWorkspace(string name, string color) => (bool success);
+  OpenWorkspace(string id) => (bool success);
+  DeleteWorkspace(string id) => (bool success);
+  GetOpenTabs() => (array<OpenTab> tabs);
+  SwitchToTab(int32 tab_id) => (bool success);
+  CloseTab(int32 tab_id) => (bool success);
+  OpenUrl(string url, bool new_tab) => (bool success);
+  SearchBookmarks(string query) => (array<Shortcut> bookmarks);
+  SearchWeb(string query) => (array<VeloqSearchResult> results, string instant_title, string instant_summary, string instant_url);
+  ExecuteBrowserAction(string action) => (bool success);
+  GetActivePageContext() => (PageContext context);
+  QueryAi(string provider, string prompt) => (bool success, string response);
+  GetPerformanceStats() => (uint64 working_set_mb, int32 open_tabs, int32 sleeping_tabs, string mode);
+  SleepInactiveTabs() => (int32 count);
+  CaptureVisiblePage(bool save_to_downloads) => (bool success, string file_path, string data_url);
+
+  // Binds the observer for receiving live push events.
+  SetObserver(pending_remote<VeloqFeaturesObserver> observer);
+
+  // --- Downloads (Real DownloadManager) ---
+  GetDownloads() => (array<DownloadEntry> downloads);
+  OpenDownload(string id) => (bool success);
+  ShowInFolder(string id) => (bool success);
+  CancelDownload(string id) => (bool success);
+  PauseDownload(string id) => (bool success);
+  ResumeDownload(string id) => (bool success);
+  ClearFinishedDownloads() => (bool success);
+
+  // --- History (Real HistoryService) ---
+  GetHistory(string query, int32 max_count) => (array<HistoryEntry> entries);
+  DeleteHistoryUrl(string url) => (bool success);
+  ClearRecentHistory() => (bool success);
+
+  // --- Veloq Shield Live Stats & Controls ---
+  GetShieldStats() => (ShieldStats stats);
+  SetShieldLevel(int32 level) => (bool success);
+  SetSafePayMode(bool enable) => (bool success);
+  GetWhitelistedDomains() => (array<string> domains);
+  RemoveWhitelistedDomain(string domain) => (bool success);
+  WhitelistDomain(string domain) => (bool success);
+
+  // --- ClipVault & Queue & Clean-Link ---
+  GetClips() => (array<ClipItem> items);
+  DeleteClip(string id) => (bool success);
+  ClearClips() => (bool success);
+  TogglePinClip(string id) => (bool success);
+  ToggleQueueClip(string id) => (bool success);
+  PasteMergedQueue() => (string merged_text);
+  ClearQueue() => (bool success);
+  SanitizeAndCopyUrl(string raw_url) => (string clean_url);
+
+  // --- Scratchpad & Snippets ---
+  GetScratchpad() => (string content);
+  SetScratchpad(string content) => (bool success);
+  GetSnippets() => (map<string, string> snippets);
+  SaveSnippet(string trigger, string replacement) => (bool success);
+  DeleteSnippet(string trigger) => (bool success);
+
+  // --- Windows WinRT Video/Region OCR ---
+  TriggerRegionOcr(int32 x, int32 y, int32 width, int32 height) => (OcrResult result);
+
+  // --- Multi-AI Bridge & Ollama ---
+  GetPageDigest(string task_type) => (string prompt_or_digest);
+  QueryLocalOllama(string model, string prompt) => (bool success, string response);
+  GetAiHandoffUrl(string provider, string prompt) => (string url);
+
+  // --- Autopilot RAM / Gaming / Focus Engine ---
+  SetAutopilotMode(string mode) => (AutopilotState state);
+  GetAutopilotState() => (AutopilotState state);
+  SetFocusBlocklist(array<string> domains) => (bool success);
+  GetFocusBlocklist() => (array<string> domains);
+  StartFocusSession(int32 duration_minutes) => (bool success);
+  StopFocusSession() => (bool success);
+
+  // --- 300% Audio Booster ---
+  GetTabAudioList() => (array<TabAudioInfo> audios);
+  SetTabAudioGain(int32 tab_id, int32 gain_percent) => (bool success);
+  SetTabAudioMute(int32 tab_id, bool mute) => (bool success);
+
+  // --- System Metrics ---
+  GetLiveSystemMetrics() => (uint64 ram_used_mb, uint64 ram_total_mb, double cpu_percent);
+};

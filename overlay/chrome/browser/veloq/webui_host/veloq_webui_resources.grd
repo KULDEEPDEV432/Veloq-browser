@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grit latest_public_release="0" current_release="1">
+  <outputs>
+    <output filename="grit/veloq_webui_resources.h" type="rc_header">
+      <emit emit_type='prepend'></emit>
+    </output>
+    <output filename="grit/veloq_webui_resources_map.cc"
+            type="resource_file_map_source" />
+    <output filename="grit/veloq_webui_resources_map.h"
+            type="resource_map_header" />
+    <output filename="veloq_webui_resources.pak" type="data_package" />
+  </outputs>
+  <release seq="1">
+    <includes>
+      <include name="IDR_VELOQ_FEATURES_BINDINGS_JS" file="${root_gen_dir}/chrome/browser/veloq/features/bindings/veloq_features.mojom-webui.js" resource_path="veloq_features.mojom-webui.js" use_base_dir="false" type="BINDATA" />
+      <!-- Shared Assets -->
+      <include name="IDR_VELOQ_FAVICON" file="../webui/shared/veloq_favicon.png" type="BINDATA" />
+      <include name="IDR_VELOQ_SHARED_BRIDGE_JS" file="../webui/shared/veloq_bridge.js" type="BINDATA" />
+      <include name="IDR_VELOQ_SHARED_THEME_CSS" file="../webui/shared/theme.css" type="BINDATA" />
+      <include name="IDR_VELOQ_SHARED_MOTION_JS" file="../webui/shared/motion.js" type="BINDATA" />
+
+      <!-- New Tab -->
+      <include name="IDR_VELOQ_NEWTAB_INDEX_HTML" file="../webui/newtab/index.html" type="BINDATA" />
+      <include name="IDR_VELOQ_NEWTAB_CSS" file="../webui/newtab/newtab.css" type="BINDATA" />
+      <include name="IDR_VELOQ_NEWTAB_JS" file="../webui/newtab/newtab.js" type="BINDATA" />
+
+      <!-- Downloads -->
+      <include name="IDR_VELOQ_DOWNLOADS_INDEX_HTML" file="../webui/downloads/index.html" type="BINDATA" />
+      <include name="IDR_VELOQ_DOWNLOADS_CSS" file="../webui/downloads/downloads.css" type="BINDATA" />
+      <include name="IDR_VELOQ_DOWNLOADS_JS" file="../webui/downloads/downloads.js" type="BINDATA" />
+
+      <!-- History -->
+      <include name="IDR_VELOQ_HISTORY_INDEX_HTML" file="../webui/history/index.html" type="BINDATA" />
+      <include name="IDR_VELOQ_HISTORY_CSS" file="../webui/history/history.css" type="BINDATA" />
+      <include name="IDR_VELOQ_HISTORY_JS" file="../webui/history/history.js" type="BINDATA" />
+
+      <!-- ClipVault -->
+      <include name="IDR_VELOQ_CLIPVAULT_INDEX_HTML" file="../webui/clipvault/index.html" type="BINDATA" />
+      <include name="IDR_VELOQ_CLIPVAULT_CSS" file="../webui/clipvault/clipvault.css" type="BINDATA" />
+      <include name="IDR_VELOQ_CLIPVAULT_JS" file="../webui/clipvault/clipvault.js" type="BINDATA" />
+
+      <!-- AI Assistant Panel -->
+      <include name="IDR_VELOQ_AI_PANEL_INDEX_HTML" file="../webui/ai_panel/index.html" type="BINDATA" />
+      <include name="IDR_VELOQ_AI_PANEL_CSS" file="../webui/ai_panel/ai_panel.css" type="BINDATA" />
+      <include name="IDR_VELOQ_AI_PANEL_JS" file="../webui/ai_panel/ai_panel.js" type="BINDATA" />
+
+      <!-- Command Palette -->
+      <include name="IDR_VELOQ_COMMAND_PALETTE_INDEX_HTML" file="../webui/command_palette/index.html" type="BINDATA" />
+      <include name="IDR_VELOQ_COMMAND_PALETTE_CSS" file="../webui/command_palette/command_palette.css" type="BINDATA" />
+      <include name="IDR_VELOQ_COMMAND_PALETTE_JS" file="../webui/command_palette/command_palette.js" type="BINDATA" />
+
+      <!-- Search -->
+      <include name="IDR_VELOQ_SEARCH_INDEX_HTML" file="../webui/search/index.html" type="BINDATA" />
+      <include name="IDR_VELOQ_SEARCH_CSS" file="../webui/search/search.css" type="BINDATA" />
+      <include name="IDR_VELOQ_SEARCH_JS" file="../webui/search/search.js" type="BINDATA" />
+
+      <!-- Standalone Preview -->
+      <include name="IDR_VELOQ_PREVIEW_HTML" file="../webui/preview.html" type="BINDATA" />
+    </includes>
+  </release>
+</grit>

@@ -1,0 +1,11 @@
+module veloq.mojom;
+
+struct PageShieldPayload {
+  string css;
+  string script;
+};
+
+interface ShieldFrameHost {
+  GetPageShieldPayload(string page_url) => (PageShieldPayload payload);
+  ReportNeutralizedAd();
+};

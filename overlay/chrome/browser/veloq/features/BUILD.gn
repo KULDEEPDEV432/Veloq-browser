@@ -1,0 +1,73 @@
+# Copyright 2026 The Veloq Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//mojo/public/tools/bindings/mojom.gni")
+
+import("//tools/typescript/ts_library.gni")
+
+ts_library("bindings_js") {
+  root_dir = target_gen_dir
+  out_dir = "$target_gen_dir/bindings"
+  in_files = [ "veloq_features.mojom-webui.ts" ]
+  extra_deps = [ ":mojo_bindings_ts__generator" ]
+  deps = [ "//ui/webui/resources/mojo:build_ts" ]
+  path_mappings = [ "//resources/mojo/*|" + rebase_path("$root_gen_dir/ui/webui/resources/tsc/mojo/*", target_gen_dir) ]
+}
+
+mojom("mojo_bindings") {
+  sources = [
+    "veloq_features.mojom",
+  ]
+  webui_module_path = "/"
+  public_deps = [
+    "//mojo/public/mojom/base",
+  ]
+}
+
+source_set("features") {
+  sources = [
+    "veloq_state.cc",
+    "veloq_discover.cc",
+    "veloq_browser_controls.cc",
+    "veloq_ai_bridge.cc",
+    "veloq_ai_bridge.h",
+    "veloq_audio_boost.cc",
+    "veloq_audio_boost.h",
+    "veloq_autopilot_controller.cc",
+    "veloq_autopilot_controller.h",
+    "veloq_clipboard_service.cc",
+    "veloq_clipboard_service.h",
+    "veloq_features_handler.cc",
+    "veloq_features_handler.h",
+    "veloq_ocr_win.cc",
+    "veloq_ocr_win.h",
+  ]
+
+  deps = [
+    ":mojo_bindings",
+    "//base",
+    "//content/public/browser",
+    "//chrome/browser/ui/webui:webui_util",
+    "//content/public/common",
+    "//mojo/public/cpp/bindings",
+    "//net",
+    "//services/network/public/cpp",
+    "//services/data_decoder/public/cpp",
+    "//services/data_decoder/public/cpp:safe_xml_parser",
+    "//third_party/re2",
+    "//services/network/public/mojom",
+    "//skia",
+    "//ui/base",
+    "//ui/base/clipboard",
+    "//ui/gfx",
+    "//ui/gfx/geometry",
+    "//url",
+  ]
+
+  if (is_win) {
+    libs = [
+      "runtimeobject.lib",
+    ]
+  }
+}

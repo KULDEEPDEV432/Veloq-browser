@@ -1,0 +1,41 @@
+.cv-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 14px;
+  gap: 12px;
+}
+
+.cv-tabs { display: flex; gap: 6px; }
+.cv-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+.clip-card {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.clip-text {
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 120px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.clip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.scratch-area {
+  flex: 1;
+  min-height: 320px;
+  font-size: 14px;
+  line-height: 1.6;
+}
