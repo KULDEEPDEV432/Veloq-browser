@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/veloq-logo.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/veloq-logo.png)">
+<a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/veloq-logo.png">
   <img src="assets/veloq-logo.png" alt="Veloq Browser Logo" width="108" height="108" />
 </a>
 
@@ -10,10 +10,10 @@
 A native Crystal Glass web browser engineered with real Windows 11 Acrylic translucency, a built-in Rust ad-blocking engine, split-window multitasking, and integrated focus tools — with zero corporate bloat.</p>
 
 <p>
-  <a href="#download"><img src="[https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows11&logoColor=white](https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows11&logoColor=white)" alt="Windows" /></a>
-  <a href="#download"><img src="[https://img.shields.io/badge/Android-ARM64-3DDC84?style=for-the-badge&logo=android&logoColor=black](https://img.shields.io/badge/Android-ARM64-3DDC84?style=for-the-badge&logo=android&logoColor=black)" alt="Android" /></a>
-  <a href="#download"><img src="[https://img.shields.io/badge/macOS-Apple%20Silicon%20%2F%20Intel-111827?style=for-the-badge&logo=apple&logoColor=white](https://img.shields.io/badge/macOS-Apple%20Silicon%20%2F%20Intel-111827?style=for-the-badge&logo=apple&logoColor=white)" alt="macOS" /></a>
-  <a href="#download"><img src="[https://img.shields.io/badge/Linux-x64%20%2F%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black](https://img.shields.io/badge/Linux-x64%20%2F%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)" alt="Linux" /></a>
+  <a href="#download"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows" /></a>
+  <a href="#download"><img src="https://img.shields.io/badge/Android-ARM64-3DDC84?style=for-the-badge&logo=android&logoColor=black" alt="Android" /></a>
+  <a href="#download"><img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%2F%20Intel-111827?style=for-the-badge&logo=apple&logoColor=white" alt="macOS" /></a>
+  <a href="#download"><img src="https://img.shields.io/badge/Linux-x64%20%2F%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" /></a>
 </p>
 
 <p>
@@ -32,7 +32,7 @@ A native Crystal Glass web browser engineered with real Windows 11 Acrylic trans
 
 <br />
 
-<a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/hero-showcase.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/hero-showcase.png)">
+<a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/hero-showcase.png">
   <img src="assets/hero-showcase.png" alt="Veloq Browser Crystal Glass Hero Showcase" width="96%" />
 </a>
 
@@ -57,7 +57,7 @@ Modern web browsers have become heavy, noisy, and crowded — shipping with buil
 <br />
 
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/about-veloq.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/about-veloq.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/about-veloq.png">
     <img src="assets/about-veloq.png" alt="About Veloq Browser and Clean De-Branded Settings" width="95%" />
   </a>
   <p><sub><strong>About Veloq (<code>veloq://settings/help</code>)</strong> — Clean, de-branded native settings with zero clutter.</sub></p>
@@ -72,7 +72,7 @@ Modern web browsers have become heavy, noisy, and crowded — shipping with buil
 Work across two web apps simultaneously inside one clean window without juggling multiple browser frames. Watch a video or read documentation on the left while taking notes, coding, or chatting with AI on the right — with a smooth draggable center divider and independent panels.
 
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-split-view.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-split-view.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-split-view.png">
     <img src="assets/feature-split-view.png" alt="Veloq Browser Split Windows Feature" width="95%" />
   </a>
 </div>
@@ -83,7 +83,7 @@ Work across two web apps simultaneously inside one clean window without juggling
 Make the browser truly yours. Upload any **custom photo (JPG, PNG, WebP)** or **live animated video wallpaper (MP4, WebM, GIF)**. Veloq automatically samples your wallpaper's dominant accent colour and light/dark brightness, then harmonizes the frosted glass palette across **New Tab, Settings, Search, and AI Mode**.
 
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-wallpaper.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-wallpaper.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-wallpaper.png">
     <img src="assets/feature-wallpaper.png" alt="Veloq Wallpaper and Live Motion Studio" width="95%" />
   </a>
 </div>
@@ -96,7 +96,7 @@ Stay in flow without installing third-party productivity extensions:
 - **Pomodoro Focus Timer:** Launch structured focus sprints (`25m Focus`, `5m Short Break`, `15m Long Break`, or custom timers) straight from your browser workspace.
 
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-audio-pomodoro.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-audio-pomodoro.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-audio-pomodoro.png">
     <img src="assets/feature-audio-pomodoro.png" alt="Veloq Built-in Audio Mixer and Pomodoro Timer" width="95%" />
   </a>
 </div>
@@ -107,7 +107,7 @@ Stay in flow without installing third-party productivity extensions:
 Speed and privacy without Manifest V3 slowdowns. Veloq embeds a compiled **Rust filtering engine** directly alongside the browser core to block intrusive ads, tracking scripts, YouTube pre-rolls, and Search clutter natively — with a live blocked counter right in your workspace.
 
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-shield.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-shield.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-shield.png">
     <img src="assets/feature-shield.png" alt="Veloq Native Rust Shield Adblocker" width="95%" />
   </a>
 </div>
@@ -118,7 +118,7 @@ Speed and privacy without Manifest V3 slowdowns. Veloq embeds a compiled **Rust 
 A calm, theme-matched AI workspace (`veloq://ai`) integrated directly into your browser alongside unified Search. Paired with Veloq's **Frame-0 Zero-Flash Engine**, dark-mode Search and AI tabs load smoothly without blinding white page flashes.
 
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-ai-search.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-ai-search.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-ai-search.png">
     <img src="assets/feature-ai-search.png" alt="Veloq Unified AI Workspace" width="95%" />
   </a>
 </div>
@@ -132,11 +132,11 @@ Internal browser pages shouldn't look like leftovers from 2012. Both **Downloads
 - **Glass History Timeline (`veloq://veloq-history`):** Search across visited sites by title or URL, filter by *Today* / *Yesterday*, and delete individual entries cleanly.
 
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-downloads-history.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-downloads-history.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-downloads-history.png">
     <img src="assets/feature-downloads-history.png" alt="Veloq Glass Downloads Manager" width="95%" />
   </a>
   <br /><br />
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-history.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-history.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/feature-history.png">
     <img src="assets/feature-history.png" alt="Veloq Glass History Timeline" width="95%" />
   </a>
 </div>
@@ -163,7 +163,7 @@ Internal browser pages shouldn't look like leftovers from 2012. Both **Downloads
 Switch the entire browser's atmosphere in one click — every theme flows consistently across tabs, New Tab, Settings, Downloads, History, Search, and AI Mode.
 
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/alltheme.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/alltheme.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/alltheme.png">
     <img src="assets/alltheme.png" alt="Veloq Browser 4 Signature Themes Overview" width="95%" />
   </a>
 </div>
@@ -173,7 +173,7 @@ Switch the entire browser's atmosphere in one click — every theme flows consis
 #### 💎 Crystal Glass — Live Windows 11 DWM Acrylic
 Real translucent glass that dynamically adapts to your desktop wallpaper behind the window.
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-crystal.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-crystal.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-crystal.png">
     <img src="assets/theme-crystal.png" alt="Crystal Glass Theme" width="95%" />
   </a>
 </div>
@@ -183,7 +183,7 @@ Real translucent glass that dynamically adapts to your desktop wallpaper behind 
 #### 🌸 Velvet Mist — Soft Lavender Frosted Glass
 Warm pastel lavender and peach glass tones crafted for calm, all-day focus.
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-velvet.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-velvet.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-velvet.png">
     <img src="assets/theme-velvet.png" alt="Velvet Mist Theme" width="95%" />
   </a>
 </div>
@@ -193,7 +193,7 @@ Warm pastel lavender and peach glass tones crafted for calm, all-day focus.
 #### ❄️ Pure Frost — Crisp Daylight Minimalism
 Airy sky-blue light surfaces with sharp typography and high-contrast frosted cards.
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-frost.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-frost.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-frost.png">
     <img src="assets/theme-frost.png" alt="Pure Frost Theme" width="95%" />
   </a>
 </div>
@@ -203,7 +203,7 @@ Airy sky-blue light surfaces with sharp typography and high-contrast frosted car
 #### 🌑 Obsidian — Deep Midnight Dark Focus
 Rich dark obsidian tones tuned for late-night coding, reading, and zero eye strain.
 <div align="center">
-  <a href="[https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-obsidian.png](https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-obsidian.png)">
+  <a href="https://raw.githubusercontent.com/KULDEEPDEV432/Veloq-browser/main/assets/theme-obsidian.png">
     <img src="assets/theme-obsidian.png" alt="Obsidian Dark Theme" width="95%" />
   </a>
 </div>
@@ -503,7 +503,7 @@ Use the included `installer\Veloq_Setup.iss` with **Inno Setup 6** to build a di
 
 ### Built & Maintained by **Kuldeep Prajapati**
 
-[![GitHub Profile](https://img.shields.io/badge/GitHub-@KULDEEPDEV432-181717?style=for-the-badge&logo=github)]([https://github.com/KULDEEPDEV432](https://github.com/KULDEEPDEV432))
+[![GitHub Profile](https://img.shields.io/badge/GitHub-@KULDEEPDEV432-181717?style=for-the-badge&logo=github)](https://github.com/KULDEEPDEV432)
 [![Report a Bug](https://img.shields.io/badge/Issues-Report%20a%20Bug-DC2626?style=for-the-badge&logo=github)](https://github.com/KULDEEPDEV432/Veloq-browser/issues)
 [![Releases](https://img.shields.io/badge/Releases-Download%20v1.0-2563EB?style=for-the-badge&logo=github)](https://github.com/KULDEEPDEV432/Veloq-browser/releases)
 
