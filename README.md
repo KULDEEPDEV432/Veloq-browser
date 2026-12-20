@@ -10,7 +10,7 @@
 A native Crystal Glass web browser engineered with real Windows 11 Acrylic translucency, a built-in Rust ad-blocking engine, split-window multitasking, and integrated focus tools — with zero corporate bloat.</p>
 
 <p>
-  <a href="#download"><img src="[https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white](https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white)" alt="Windows" /></a>
+  <a href="#download"><img src="[https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows11&logoColor=white](https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows11&logoColor=white)" alt="Windows" /></a>
   <a href="#download"><img src="[https://img.shields.io/badge/Android-ARM64-3DDC84?style=for-the-badge&logo=android&logoColor=black](https://img.shields.io/badge/Android-ARM64-3DDC84?style=for-the-badge&logo=android&logoColor=black)" alt="Android" /></a>
   <a href="#download"><img src="[https://img.shields.io/badge/macOS-Apple%20Silicon%20%2F%20Intel-111827?style=for-the-badge&logo=apple&logoColor=white](https://img.shields.io/badge/macOS-Apple%20Silicon%20%2F%20Intel-111827?style=for-the-badge&logo=apple&logoColor=white)" alt="macOS" /></a>
   <a href="#download"><img src="[https://img.shields.io/badge/Linux-x64%20%2F%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black](https://img.shields.io/badge/Linux-x64%20%2F%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)" alt="Linux" /></a>
@@ -271,7 +271,7 @@ Get-FileHash ".\Veloq_Browser_Setup.exe" -Algorithm SHA256
 
 Everything required to reproduce the official **Veloq Browser v1.0** Windows build is included directly in this repository:
 - `overlay/` — Custom Veloq C++ modules, Crystal Glass DWM Acrylic layer, WebUI pages, and Veloq branding icons
-- `patches/` — Clean split Chromium patches (`01-branding-strings.patch`, `02-veloq-core.patch`) pinned to Chromium **`160.0.8180.0`** (`3e6aa27446`)
+- `patches/` — Clean modular Chromium patches pinned to Chromium **`160.0.8180.0`** (`3e6aa27446`)
 - `rust_shield/` — Native Rust ad-blocking library (`rust_shield.dll`) + runtime filter lists
 - `build/args.gn` — Exact standalone release GN configuration used for the official build
 - `scripts/apply_veloq.ps1` — One-click setup script to apply overlay, patches, `args.gn`, filters, and compile `rust_shield.dll`
@@ -365,7 +365,7 @@ gclient runhooks
 #### Step 3 — Clone Veloq Repository & Run One-Click Setup Script
 Clone this repository and run `scripts\apply_veloq.ps1`. This single command automatically:
 1. Copies all `overlay/` files (Veloq C++ modules, WebUI, and branding icons) into `C:\chromium\src`
-2. Applies `patches\01-branding-strings.patch` and `patches\02-veloq-core.patch`
+2. Applies all Veloq Chromium `.patch` files cleanly in order
 3. Copies the exact official `build\args.gn` and `rust_shield\filters\*` into `out\VeloqRelease\`
 4. Compiles `rust_shield.dll` via Cargo in release mode and places it in `out\VeloqRelease\`
 
@@ -384,10 +384,11 @@ Set-Location C:\veloq-src
   # 1. Copy overlay files
   Copy-Item C:\veloq-src\overlay\* C:\chromium\src\ -Recurse -Force
 
-  # 2. Apply split patches
+  # 2. Apply all Veloq patches in order
   Set-Location C:\chromium\src
-  git apply --3way --ignore-space-change C:\veloq-src\patches\01-branding-strings.patch
-  git apply --3way --ignore-space-change C:\veloq-src\patches\02-veloq-core.patch
+  Get-ChildItem C:\veloq-src\patches\*.patch | Sort-Object Name | ForEach-Object {
+    git apply --3way --ignore-space-change $_.FullName
+  }
 
   # 3. Copy exact args.gn & Shield filter lists
   New-Item -ItemType Directory -Path C:\chromium\src\out\VeloqRelease -Force | Out-Null
@@ -449,7 +450,7 @@ Start-Process "$out\veloq.exe"
 Use the included `installer\Veloq_Setup.iss` with **Inno Setup 6** to build a distributable `Veloq_Browser_Setup.exe`:
 
 1. Stage your compiled runtime files (`veloq.exe`, `.dll`, `.pak`, `.bin`, `.dat`, `locales\`, `rust_shield.dll`, `veloq_filters.txt`, `veloq_resources.json`, `veloq_speed_dials.json`) into the staging folder configured in `installer\Veloq_Setup.iss`.
-2. Compile the installer and generate its SHA-256 checksum:
+2. Compile the installer:
 
 ```powershell
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" C:\veloq-src\installer\Veloq_Setup.iss
