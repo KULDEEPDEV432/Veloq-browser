@@ -10,7 +10,7 @@
 A native Crystal Glass web browser engineered with real Windows 11 Acrylic translucency, a built-in Rust ad-blocking engine, split-window multitasking, and integrated focus tools — with zero corporate bloat.</p>
 
 <p>
-  <a href="#download"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-0078D4?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows" /></a>
+  <a href="#download"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20%28x64%29-0078D4?style=for-the-badge&logoColor=white" alt="Windows" /></a>
   <a href="#download"><img src="https://img.shields.io/badge/Android-ARM64-3DDC84?style=for-the-badge&logo=android&logoColor=black" alt="Android" /></a>
   <a href="#download"><img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%2F%20Intel-111827?style=for-the-badge&logo=apple&logoColor=white" alt="macOS" /></a>
   <a href="#download"><img src="https://img.shields.io/badge/Linux-x64%20%2F%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" /></a>
